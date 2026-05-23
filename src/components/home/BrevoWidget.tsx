@@ -78,6 +78,7 @@ export default function BrevoWidget() {
 
       {/* Colonna destra — form Brevo */}
       <div
+        className="brevo-form-box"
         style={{
           background: '#fff',
           padding: 36,

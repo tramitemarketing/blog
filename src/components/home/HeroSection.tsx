@@ -128,16 +128,12 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
 
       {/* Citazione del giorno — barra orizzontale a tutta larghezza */}
       <aside
-        className="hero-anim-quote"
+        className="hero-anim-quote hero-quote"
         style={{
           marginTop: 48,
           position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 40,
           background: 'rgba(255,255,255,.04)',
           border: '1px solid rgba(255,219,87,.25)',
-          padding: '22px 36px',
         }}
       >
         {/* Virgoletta decorativa */}
@@ -180,7 +176,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
         </div>
 
         {/* Linea separatrice */}
-        <div style={{ flexShrink: 0, width: 1, alignSelf: 'stretch', background: 'rgba(255,219,87,.2)' }} />
+        <div className="hero-quote-sep" style={{ flexShrink: 0, width: 1, alignSelf: 'stretch', background: 'rgba(255,219,87,.2)' }} />
 
         {/* Testo citazione */}
         <p
