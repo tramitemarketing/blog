@@ -7,7 +7,7 @@
     "binding": "ASSETS"
   },
   "compatibility_date": "2026-05-23",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat_v2"],
   "observability": {
     "enabled": true,
     "logs": {
