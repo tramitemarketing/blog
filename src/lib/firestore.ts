@@ -2,7 +2,7 @@ import {
   getFirestore, collection, doc, getDocs, getDoc,
   addDoc, setDoc, updateDoc, deleteDoc, query, where,
   orderBy, Timestamp, DocumentData,
-} from 'firebase/firestore'
+} from 'firebase/firestore/lite'
 import { firebaseApp } from './firebase'
 import type { Article, Comment, Citazione, Biografia } from '@/types'
 
