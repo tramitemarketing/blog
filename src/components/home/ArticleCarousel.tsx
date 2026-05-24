@@ -163,7 +163,7 @@ function CarouselCard({ article, index }: { article: Article; index: number }) {
     : ''
 
   return (
-    <div style={{
+    <div className="hover-card" style={{
       flexShrink: 0,
       width: '85vw',
       scrollSnapAlign: 'start',
@@ -271,6 +271,7 @@ function CarouselCard({ article, index }: { article: Article; index: number }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 16 }}>
         <a
           href={`/articoli/${article.id}/`}
+          className="hover-link"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: 9,

@@ -52,6 +52,7 @@ export default function LatestArticles({ articles, loading }: LatestArticlesProp
 
         <Link
           href="/articoli"
+          className="hover-link"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: 11,
@@ -138,6 +139,7 @@ function FeaturedCard({ article }: { article: Article }) {
 
   return (
     <div
+      className="hover-card"
       style={{
         gridRow: 'span 2',
         background: '#11296b',
@@ -249,6 +251,7 @@ function FeaturedCard({ article }: { article: Article }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24 }}>
         <a
           href={`/articoli/${article.id}/`}
+          className="hover-link"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: 10,
@@ -285,6 +288,7 @@ function SmallCard({ article, index, isSecondRow }: { article: Article; index: n
 
   return (
     <div
+      className="hover-card"
       style={{
         padding: '36px 32px',
         borderLeft: '1px solid rgba(17,41,107,.1)',
@@ -365,6 +369,7 @@ function SmallCard({ article, index, isSecondRow }: { article: Article; index: n
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24 }}>
         <a
           href={`/articoli/${article.id}/`}
+          className="hover-link"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: 10,

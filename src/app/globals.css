@@ -239,6 +239,36 @@ html, body {
   overflow-x: hidden;
 }
 
+/* ─── Hover utilities ─── */
+
+/* Card lift — per card articoli e carousel */
+.hover-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(17,41,107,.12);
+}
+
+/* Link con freccia — "Leggi →", "Archivio completo →" */
+.hover-link {
+  display: inline-block;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.hover-link:hover {
+  transform: translateX(4px);
+}
+
+/* CTA giallo — "Leggi la biografia →", "Iscriviti →" */
+.hover-cta {
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.hover-cta:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.9);
+  box-shadow: 4px 4px 0 rgba(17,41,107,.25);
+}
+
 /* ─── BioTeaser responsive ─── */
 .bio-teaser {
   display: grid;

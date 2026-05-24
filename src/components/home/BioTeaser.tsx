@@ -107,6 +107,7 @@ export default function BioTeaser() {
 
         <Link
           href="/biografia"
+          className="hover-cta"
           style={{
             display: 'inline-flex',
             alignItems: 'center',

@@ -91,6 +91,7 @@ export default function ArticleCard({ article, index }: ArticleCardProps) {
         {/* Link */}
         <a
           href={`/articoli/${article.id}/`}
+          className="hover-link"
           style={{
             marginTop: 4,
             fontFamily: 'var(--font-sans)',

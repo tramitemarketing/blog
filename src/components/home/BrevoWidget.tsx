@@ -143,6 +143,7 @@ export default function BrevoWidget() {
             <button
               type="submit"
               disabled={status === 'sending'}
+              className="hover-cta"
               style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: 11,
