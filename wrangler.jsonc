@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "immaginare",
+  "main": ".open-next/worker.js",
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "compatibility_date": "2026-05-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyAkjnYOzExMimuWCrpT21TxLf0ZWrSrxvg",
+    "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "blog-1e9d6.firebaseapp.com",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "blog-1e9d6",
+    "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "blog-1e9d6.firebasestorage.app",
+    "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "552197427962",
+    "NEXT_PUBLIC_FIREBASE_APP_ID": "1:552197427962:web:2d9f60e79268d90db66f43",
+    "NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID": "G-MPYY5SGNZ2"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    }
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "immaginare"
+    }
+  ]
+}
