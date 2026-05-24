@@ -68,7 +68,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
             }}
           >
             <span style={{ flexShrink: 0, width: 56, height: 1, background: '#ffdb57', opacity: .7 }} />
-            <span>Riflessioni di un sacerdote</span>
+            <span>Note di Percorso</span>
           </div>
 
           {/* Display tipografico */}
@@ -87,7 +87,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
                 marginLeft: '.4em',
               }}
             >
-              riflessioni
+              note di
             </span>
             <span
               className="hero-l3 hero-anim-l3"
@@ -99,7 +99,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
                 marginTop: '-.04em',
               }}
             >
-              DI UN SACERDOTE
+              PERCORSO
             </span>
           </div>
 

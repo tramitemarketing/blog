@@ -53,7 +53,7 @@ export default function Navbar() {
           color: 'rgba(255,219,87,.5)',
           fontWeight: 600,
         }}>
-          Riflessioni di un sacerdote
+          Note di Percorso
         </span>
       </div>
 

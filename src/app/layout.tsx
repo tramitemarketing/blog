@@ -7,9 +7,9 @@ import CookieBanner from '@/components/ui/CookieBanner'
 import ConditionalGA from '@/components/ui/ConditionalGA'
 
 export const metadata: Metadata = {
-  title: 'IMMAGINARE · Riflessioni di un sacerdote',
+  title: 'IMMAGINARE · Note di Percorso',
   description:
-    'Un blog di riflessioni filosofiche, teologiche ed esistenziali scritto da un sacerdote.',
+    'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
   icons: { icon: '/favicon.svg' },
 }
 

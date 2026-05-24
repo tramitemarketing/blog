@@ -29,7 +29,7 @@ export default function Footer() {
             flexShrink: 0,
           }}
         />
-        IMMAGINARE · Riflessioni di un sacerdote · © {new Date().getFullYear()}
+        IMMAGINARE · Note di Percorso · © {new Date().getFullYear()}
       </div>
 
       <a

@@ -31,6 +31,7 @@ export default function BrevoWidget() {
       className="brevo-widget"
       style={{
         background: '#ededed',
+        overflow: 'hidden',
       }}
     >
       {/* Colonna sinistra — testo */}
