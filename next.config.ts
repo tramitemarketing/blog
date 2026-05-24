@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
-// Su Cloudflare Pages CI viene impostato CF_PAGES=1 automaticamente.
-// OpenNext richiede output non impostato (usa standalone internamente).
-// Firebase Hosting richiede output: 'export' per generare file statici in out/.
-const isCloudflare = !!process.env.CF_PAGES
-
+// NEXT_OUTPUT=export viene impostato solo in .env.local (per Firebase Hosting).
+// Su Cloudflare Pages CI il file .env.local non esiste → nessun output → OpenNext funziona.
 const nextConfig: NextConfig = {
-  ...(isCloudflare ? {} : { output: 'export' }),
+  ...(process.env.NEXT_OUTPUT === 'export' ? { output: 'export' } : {}),
   trailingSlash: true,
 };
 
