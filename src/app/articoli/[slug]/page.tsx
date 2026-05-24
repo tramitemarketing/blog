@@ -4,9 +4,6 @@ import ArticolePageClient from './ArticolePageClient'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 
-// Pre-generate a static page + RSC payload for every published article.
-// Firebase Hosting rewrite (/articoli/*/) handles new articles published
-// after the last build by serving the 'articolo' fallback shell.
 export async function generateStaticParams() {
   try {
     const articles = await getPublishedArticles()
@@ -55,6 +52,48 @@ export async function generateMetadata(
   }
 }
 
-export default function ArticolePage() {
-  return <ArticolePageClient />
+export default async function ArticolePage(
+  { params }: { params: Promise<{ slug: string }> }
+) {
+  const { slug } = await params
+  let article = null
+  try {
+    article = await getArticleBySlug(slug)
+  } catch {}
+
+  const schema = article
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: article.publishedAt.toISOString(),
+        dateModified: article.updatedAt.toISOString(),
+        url: `${SITE_URL}/articoli/${slug}/`,
+        mainEntityOfPage: `${SITE_URL}/articoli/${slug}/`,
+        author: {
+          '@type': 'Person',
+          name: 'Il sacerdote',
+          url: `${SITE_URL}/biografia/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'IMMAGINARE',
+          url: SITE_URL,
+        },
+        ...(article.coverImageUrl && { image: article.coverImageUrl }),
+      }
+    : null
+
+  return (
+    <>
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
+      <ArticolePageClient />
+    </>
+  )
 }

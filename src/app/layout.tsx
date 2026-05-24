@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     title: 'IMMAGINARE · Note di Percorso',
     description: 'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
     url: SITE_URL,
+    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'IMMAGINARE · Note di Percorso' }],
   },
   twitter: {
     card: 'summary_large_image',
