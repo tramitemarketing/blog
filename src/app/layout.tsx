@@ -6,7 +6,7 @@ import SearchWrapper from '@/components/layout/SearchWrapper'
 import CookieBanner from '@/components/ui/CookieBanner'
 import ConditionalGA from '@/components/ui/ConditionalGA'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://SOSTITUISCI_CON_IL_TUO_DOMINIO'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 
 export const metadata: Metadata = {
   title: 'IMMAGINARE · Note di Percorso',

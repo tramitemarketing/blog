@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getPublishedArticles, getArticleBySlug } from '@/lib/firestore'
 import ArticolePageClient from './ArticolePageClient'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://SOSTITUISCI_CON_IL_TUO_DOMINIO'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 
 // Pre-generate a static page + RSC payload for every published article.
 // Firebase Hosting rewrite (/articoli/*/) handles new articles published

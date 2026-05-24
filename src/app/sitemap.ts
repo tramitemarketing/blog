@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedArticles } from '@/lib/firestore'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://SOSTITUISCI_CON_IL_TUO_DOMINIO'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let articles = []

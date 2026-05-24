@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://SOSTITUISCI_CON_IL_TUO_DOMINIO/sitemap.xml
+Sitemap: https://immaginare.org/sitemap.xml
