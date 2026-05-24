@@ -11,7 +11,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 export const metadata: Metadata = {
   title: 'IMMAGINARE · Note di Percorso',
   description:
-    'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
+    'Riflessioni filosofiche, teologiche ed esistenziali di un sacerdote. Note di percorso scritte a sentimento, senza cadenza fissa.',
   icons: { icon: '/favicon.svg' },
   metadataBase: new URL(SITE_URL),
   openGraph: {
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     locale: 'it_IT',
     type: 'website',
     title: 'IMMAGINARE · Note di Percorso',
-    description: 'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
+    description: 'Riflessioni filosofiche, teologiche ed esistenziali di un sacerdote. Note di percorso scritte a sentimento, senza cadenza fissa.',
     url: SITE_URL,
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'IMMAGINARE · Note di Percorso' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'IMMAGINARE · Note di Percorso',
-    description: 'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
+    description: 'Riflessioni filosofiche, teologiche ed esistenziali di un sacerdote. Note di percorso scritte a sentimento, senza cadenza fissa.',
   },
 }
 
