@@ -6,11 +6,27 @@ import SearchWrapper from '@/components/layout/SearchWrapper'
 import CookieBanner from '@/components/ui/CookieBanner'
 import ConditionalGA from '@/components/ui/ConditionalGA'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://SOSTITUISCI_CON_IL_TUO_DOMINIO'
+
 export const metadata: Metadata = {
   title: 'IMMAGINARE · Note di Percorso',
   description:
     'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
   icons: { icon: '/favicon.svg' },
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    siteName: 'IMMAGINARE',
+    locale: 'it_IT',
+    type: 'website',
+    title: 'IMMAGINARE · Note di Percorso',
+    description: 'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
+    url: SITE_URL,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'IMMAGINARE · Note di Percorso',
+    description: 'Un blog di note di percorso — riflessioni filosofiche, teologiche ed esistenziali.',
+  },
 }
 
 export default function RootLayout({

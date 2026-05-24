@@ -76,7 +76,7 @@ export default function ArticolePage() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.coverImageUrl}
-          alt=""
+          alt={article.title}
           className="w-full aspect-video object-cover mb-12"
         />
       )}
