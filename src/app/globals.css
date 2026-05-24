@@ -265,8 +265,8 @@ html, body {
 }
 .hover-cta:hover {
   transform: translateY(-3px);
-  filter: brightness(0.9);
-  box-shadow: 4px 4px 0 rgba(17,41,107,.25);
+  filter: brightness(1.08);
+  box-shadow: 4px 4px 0 rgba(17,41,107,.3);
 }
 
 /* ─── BioTeaser responsive ─── */
