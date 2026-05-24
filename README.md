@@ -86,6 +86,22 @@ npm run deploy
 
 Questo esegue `npm run build` (genera la cartella `out/`) e poi `firebase deploy --only hosting`.
 
+## SEO — cosa resta da fare
+
+### Obbligatorio
+- [ ] **Google Search Console** — vai su [search.google.com/search-console](https://search.google.com/search-console), aggiungi `immaginare.org`, verifica con record TXT su Cloudflare DNS, poi sottometti la sitemap: `https://immaginare.org/sitemap.xml`
+- [ ] **Privacy policy** — pagina obbligatoria per GDPR (usi GA4 + raccolta email newsletter). Basta una pagina semplice raggiungibile dal footer.
+
+### Consigliato
+- [ ] **WebSite schema** — da aggiungere nel codice (chiedi a Claude). Abilita la barra di ricerca interna nei risultati Google.
+- [ ] **Person schema su /biografia/** — dice a Google chi è l'autore. Serve il nome reale da inserire nel codice.
+- [ ] **Bing Webmaster Tools** — [bing.com/webmasters](https://bing.com/webmasters) — importa direttamente da Search Console, 5 minuti.
+
+### Performance
+- [ ] Controlla **Core Web Vitals** su [pagespeed.web.dev](https://pagespeed.web.dev) dopo aver fatto il deploy finale.
+
+---
+
 ## Uso quotidiano (per il sacerdote)
 
 1. Vai su `https://tuosito.it/admin`
