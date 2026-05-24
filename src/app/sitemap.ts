@@ -4,7 +4,7 @@ import { getPublishedArticles } from '@/lib/firestore'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let articles = []
+  let articles: Awaited<ReturnType<typeof getPublishedArticles>> = []
   try {
     articles = await getPublishedArticles()
   } catch {
