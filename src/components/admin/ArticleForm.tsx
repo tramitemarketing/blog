@@ -71,7 +71,7 @@ export default function ArticleForm({ initialArticle }: ArticleFormProps) {
     <div className="flex flex-col gap-8">
       {/* Title */}
       <div className="flex flex-col gap-2">
-        <label className="font-sans text-[10px] uppercase tracking-[4px] text-ghiaccio/40">
+        <label className="font-sans text-[10px] uppercase tracking-[4px] text-[rgba(17,41,107,0.4)]">
           Titolo *
         </label>
         <input
@@ -79,13 +79,13 @@ export default function ArticleForm({ initialArticle }: ArticleFormProps) {
           value={title}
           onChange={e => setTitle(e.target.value)}
           placeholder="Titolo dell'articolo"
-          className="bg-transparent border-b border-ghiaccio/20 py-3 font-sans font-black text-ghiaccio text-2xl placeholder-ghiaccio/20 focus:outline-none focus:border-oro transition-colors"
+          className="bg-transparent border-b border-[rgba(17,41,107,0.2)] py-3 font-sans font-black text-imperial-blue text-2xl placeholder-[rgba(17,41,107,0.2)] focus:outline-none focus:border-imperial-blue transition-colors"
         />
       </div>
 
       {/* Cover image URL */}
       <div className="flex flex-col gap-2">
-        <label className="font-sans text-[10px] uppercase tracking-[4px] text-ghiaccio/40">
+        <label className="font-sans text-[10px] uppercase tracking-[4px] text-[rgba(17,41,107,0.4)]">
           URL immagine di copertina (opzionale)
         </label>
         <input
@@ -93,13 +93,13 @@ export default function ArticleForm({ initialArticle }: ArticleFormProps) {
           value={coverImageUrl}
           onChange={e => setCoverImageUrl(e.target.value)}
           placeholder="https://i.ibb.co/…"
-          className="bg-transparent border-b border-ghiaccio/20 py-3 font-serif text-ghiaccio placeholder-ghiaccio/20 focus:outline-none focus:border-oro transition-colors"
+          className="bg-transparent border-b border-[rgba(17,41,107,0.2)] py-3 font-serif text-imperial-blue placeholder-[rgba(17,41,107,0.2)] focus:outline-none focus:border-imperial-blue transition-colors"
         />
       </div>
 
       {/* Editor */}
       <div className="flex flex-col gap-2">
-        <label className="font-sans text-[10px] uppercase tracking-[4px] text-ghiaccio/40">
+        <label className="font-sans text-[10px] uppercase tracking-[4px] text-[rgba(17,41,107,0.4)]">
           Contenuto
         </label>
         <TiptapEditor content={content} onChange={setContent} />
@@ -111,7 +111,7 @@ export default function ArticleForm({ initialArticle }: ArticleFormProps) {
           type="button"
           onClick={() => handleSave('published')}
           disabled={saving}
-          className="bg-oro text-viola-notte font-sans font-bold text-xs uppercase tracking-widest px-8 py-3 hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="bg-mustard text-ink font-sans font-bold text-xs uppercase tracking-widest px-8 py-3 hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {saving ? 'Salvataggio…' : 'Pubblica'}
         </button>
@@ -119,21 +119,21 @@ export default function ArticleForm({ initialArticle }: ArticleFormProps) {
           type="button"
           onClick={() => handleSave('draft')}
           disabled={saving}
-          className="border border-ghiaccio/20 text-ghiaccio/60 font-sans text-xs uppercase tracking-widest px-8 py-3 hover:border-ghiaccio/40 transition-colors disabled:opacity-50"
+          className="border border-[rgba(17,41,107,0.2)] text-[rgba(17,41,107,0.6)] font-sans text-xs uppercase tracking-widest px-8 py-3 hover:border-[rgba(17,41,107,0.4)] transition-colors disabled:opacity-50"
         >
           Salva bozza
         </button>
         <button
           type="button"
           onClick={() => router.push('/admin')}
-          className="font-sans text-[10px] uppercase tracking-[3px] text-ghiaccio/30 hover:text-ghiaccio transition-colors ml-auto"
+          className="font-sans text-[10px] uppercase tracking-[3px] text-[rgba(17,41,107,0.3)] hover:text-imperial-blue transition-colors ml-auto"
         >
           Annulla
         </button>
       </div>
 
       {error && (
-        <p className="font-serif text-red-400 italic text-sm">{error}</p>
+        <p className="font-serif text-red-500 italic text-sm">{error}</p>
       )}
     </div>
   )

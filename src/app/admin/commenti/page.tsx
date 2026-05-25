@@ -27,14 +27,14 @@ export default function CommentiPage() {
 
   return (
     <div>
-      <h1 className="font-sans font-black text-ghiaccio uppercase tracking-[3px] text-sm mb-10">
+      <h1 className="font-sans font-black text-imperial-blue uppercase tracking-[3px] text-sm mb-10">
         Commenti in attesa
       </h1>
 
       {loading ? (
-        <p className="font-sans text-[11px] uppercase tracking-[4px] text-ghiaccio/30 animate-pulse">Caricamento…</p>
+        <p className="font-sans text-[11px] uppercase tracking-[4px] text-[rgba(17,41,107,0.3)] animate-pulse">Caricamento…</p>
       ) : comments.length === 0 ? (
-        <p className="font-serif text-ghiaccio/40 italic">Nessun commento in attesa.</p>
+        <p className="font-serif text-[rgba(17,41,107,0.4)] italic">Nessun commento in attesa.</p>
       ) : (
         <div className="flex flex-col gap-4">
           {comments.map(comment => (

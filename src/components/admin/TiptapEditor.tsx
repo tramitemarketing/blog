@@ -21,7 +21,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
     editorProps: {
       attributes: {
-        class: 'outline-none min-h-[400px] font-serif text-ghiaccio leading-[1.85] text-[17px]',
+        class: 'outline-none min-h-[400px] font-serif text-imperial-blue leading-[1.85] text-[17px]',
       },
     },
   })
@@ -51,13 +51,13 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
   }
 
   const btnBase = 'px-3 py-1.5 font-sans text-[10px] uppercase tracking-[2px] border transition-colors'
-  const btnActive = 'border-oro text-oro bg-oro/10'
-  const btnInactive = 'border-ghiaccio/20 text-ghiaccio/50 hover:border-ghiaccio/40'
+  const btnActive = 'border-imperial-blue text-imperial-blue bg-imperial-blue/10'
+  const btnInactive = 'border-[rgba(17,41,107,0.2)] text-[rgba(17,41,107,0.5)] hover:border-[rgba(17,41,107,0.4)]'
 
   return (
-    <div className="border border-ghiaccio/20 rounded-sm overflow-hidden">
+    <div className="border border-[rgba(17,41,107,0.2)] rounded-sm overflow-hidden">
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-2 p-3 border-b border-ghiaccio/10 bg-viola-profondo">
+      <div className="flex flex-wrap gap-2 p-3 border-b border-[rgba(17,41,107,0.1)] bg-platinum-warm">
         <button type="button" onClick={toggleBold} className={`${btnBase} ${editor.isActive('bold') ? btnActive : btnInactive} font-bold`}>B</button>
         <button type="button" onClick={toggleItalic} className={`${btnBase} ${editor.isActive('italic') ? btnActive : btnInactive} italic`}>I</button>
         <button type="button" onClick={toggleBlockquote} className={`${btnBase} ${editor.isActive('blockquote') ? btnActive : btnInactive}`}>&ldquo;&rdquo;</button>
@@ -68,7 +68,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
       </div>
 
       {/* Editor area */}
-      <div className="p-6 bg-viola-notte min-h-[400px]">
+      <div className="p-6 bg-white min-h-[400px]">
         <EditorContent editor={editor} />
       </div>
     </div>

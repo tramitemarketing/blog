@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-## Project: SOGLIA
+## Project: IMMAGINARE
 
-Personal blog ("Soglia — riflessioni di un sacerdote") built with Next.js + Firebase, deployable to either Firebase Hosting (static export) or Cloudflare Workers.
+Personal blog (brand: **IMMAGINARE**, domain: `immaginare.org`) built with Next.js + Firebase, deployable to either Firebase Hosting (static export) or Cloudflare Workers.
 
 **Stack:** Next.js 16.2.4, React 19, TypeScript, Tailwind CSS v4, Firebase (Firestore + Auth + Hosting), Tiptap v3 rich-text editor, OpenNext for Cloudflare.
 
@@ -30,9 +30,13 @@ Deploy Firestore rules independently: `firebase deploy --only firestore:rules`
 
 ### Two deployment targets
 
-**Firebase Hosting** (`npm run build`): `next.config.ts` sets `output: 'export'` — every page becomes a static HTML file in `out/`. Firebase Hosting rewrites (`firebase.json`) serve a fallback shell for dynamic article URLs not in the prerender.
+**Firebase Hosting** (`npm run build`): requires `NEXT_OUTPUT=export` in `.env.local` — `next.config.ts` reads this env var to conditionally add `output: 'export'`, turning every page into a static HTML file in `out/`. Firebase Hosting rewrites (`firebase.json`) serve a fallback shell for dynamic article URLs not in the prerender.
 
 **Cloudflare Workers** (`npm run build:cf`): `open-next.config.ts` uses `@opennextjs/cloudflare` to build a Worker in `.open-next/`. Firebase config is injected as `vars` in `wrangler.jsonc`. The `functions/api/subscribe.ts` Cloudflare Worker handles newsletter subscriptions via Resend (not currently wired to the Brevo widget).
+
+### Server / Client page split pattern
+
+Every route uses two files: a Server Component (`page.tsx`) responsible for `generateStaticParams`, `generateMetadata`, and JSON-LD schema injection; and a Client Component (`*PageClient.tsx` or `*Client.tsx`) that fetches data from Firebase at runtime using `useEffect`. The Server Component renders only the `<script type="application/ld+json">` tag plus the client wrapper — no article HTML. This means all visible content is loaded client-side from Firestore, even for statically pre-rendered slugs.
 
 ### Static export + Firebase rewrite pattern
 
@@ -87,4 +91,4 @@ Tiptap v3 (`src/components/admin/TiptapEditor.tsx`) is used in the admin article
 
 ### Environment variables
 
-All Firebase config values are `NEXT_PUBLIC_FIREBASE_*`. Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Copy `.env.local.example` → `.env.local` to develop locally. For Cloudflare deployment, the same vars are declared in `wrangler.jsonc` under `vars`.
+All Firebase config values are `NEXT_PUBLIC_FIREBASE_*`. Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID`. `NEXT_PUBLIC_SITE_URL` sets the canonical domain (defaults to `https://immaginare.org` if absent — used for OG tags and JSON-LD). Set `NEXT_OUTPUT=export` in `.env.local` to enable static export for Firebase Hosting. Copy `.env.local.example` → `.env.local` to develop locally. For Cloudflare deployment, the same vars are declared in `wrangler.jsonc` under `vars`.

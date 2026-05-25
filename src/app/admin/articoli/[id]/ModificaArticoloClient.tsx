@@ -18,16 +18,16 @@ export default function ModificaArticoloClient() {
   }, [params.id])
 
   if (loading) {
-    return <p className="font-sans text-[11px] uppercase tracking-[4px] text-ghiaccio/30 animate-pulse">Caricamento…</p>
+    return <p className="font-sans text-[11px] uppercase tracking-[4px] text-[rgba(17,41,107,0.3)] animate-pulse">Caricamento…</p>
   }
 
   if (!article) {
-    return <p className="font-serif text-ghiaccio/40 italic">Articolo non trovato.</p>
+    return <p className="font-serif text-[rgba(17,41,107,0.4)] italic">Articolo non trovato.</p>
   }
 
   return (
     <div>
-      <h1 className="font-sans font-black text-ghiaccio uppercase tracking-[3px] text-sm mb-10">
+      <h1 className="font-sans font-black text-imperial-blue uppercase tracking-[3px] text-sm mb-10">
         Modifica articolo
       </h1>
       <ArticleForm initialArticle={article} />

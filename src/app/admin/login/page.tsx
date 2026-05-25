@@ -43,14 +43,14 @@ export default function AdminLoginPage() {
   if (loading) return <p style={{color:'white'}}>Loading...</p>
 
   return (
-    <div className="min-h-screen bg-viola-profondo flex items-center justify-center px-6">
+    <div className="min-h-screen bg-paper flex items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <div className="text-center mb-10">
           <svg width="24" height="24" viewBox="0 0 20 20" fill="none" className="mx-auto mb-4" aria-hidden="true">
-            <rect x="9" y="2" width="2" height="16" fill="#F8F4FF"/>
-            <rect x="4" y="7" width="12" height="2" fill="#F8F4FF"/>
+            <rect x="9" y="2" width="2" height="16" fill="#11296b"/>
+            <rect x="4" y="7" width="12" height="2" fill="#11296b"/>
           </svg>
-          <h1 className="font-sans font-black text-ghiaccio uppercase tracking-[4px] text-sm">
+          <h1 className="font-sans font-black text-imperial-blue uppercase tracking-[4px] text-sm">
             IMMAGINARE Admin
           </h1>
         </div>
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
-            className="bg-transparent border-b border-ghiaccio/20 py-3 font-serif text-ghiaccio placeholder-ghiaccio/30 focus:outline-none focus:border-oro transition-colors"
+            className="bg-transparent border-b border-[rgba(17,41,107,0.2)] py-3 font-serif text-imperial-blue placeholder-[rgba(17,41,107,0.3)] focus:outline-none focus:border-imperial-blue transition-colors"
           />
           <input
             type="password"
@@ -70,12 +70,12 @@ export default function AdminLoginPage() {
             value={password}
             onChange={e => setPassword(e.target.value)}
             required
-            className="bg-transparent border-b border-ghiaccio/20 py-3 font-serif text-ghiaccio placeholder-ghiaccio/30 focus:outline-none focus:border-oro transition-colors"
+            className="bg-transparent border-b border-[rgba(17,41,107,0.2)] py-3 font-serif text-imperial-blue placeholder-[rgba(17,41,107,0.3)] focus:outline-none focus:border-imperial-blue transition-colors"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="bg-oro text-viola-notte font-sans font-bold text-xs uppercase tracking-widest py-4 hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="bg-mustard text-ink font-sans font-bold text-xs uppercase tracking-widest py-4 hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             {submitting ? 'Accesso…' : 'Accedi'}
           </button>
@@ -83,22 +83,22 @@ export default function AdminLoginPage() {
 
         <div className="relative text-center mb-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-ghiaccio/10" />
+            <div className="w-full border-t border-[rgba(17,41,107,0.1)]" />
           </div>
-          <span className="relative bg-viola-profondo px-4 font-sans text-[10px] uppercase tracking-[3px] text-ghiaccio/30">
+          <span className="relative bg-paper px-4 font-sans text-[10px] uppercase tracking-[3px] text-[rgba(17,41,107,0.3)]">
             oppure
           </span>
         </div>
 
         <button
           onClick={handleGoogleLogin}
-          className="w-full border border-ghiaccio/20 text-ghiaccio font-sans text-xs uppercase tracking-widest py-4 hover:border-ghiaccio/40 transition-colors"
+          className="w-full border border-[rgba(17,41,107,0.2)] text-imperial-blue font-sans text-xs uppercase tracking-widest py-4 hover:border-[rgba(17,41,107,0.4)] transition-colors"
         >
           Accedi con Google
         </button>
 
         {error && (
-          <p className="mt-6 font-serif text-sm italic text-red-400 text-center">
+          <p className="mt-6 font-serif text-sm italic text-red-500 text-center">
             {error}
           </p>
         )}
