@@ -2,15 +2,6 @@
 
 const socialLinks = [
   {
-    href: 'https://www.diocesisbt.org/san-savino/',
-    label: 'Diocesi',
-    icon: (
-      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <path d="M6 1v10M1 6h10M4 2.5C4 2.5 6 4 6 6s-2 3.5-2 3.5M8 2.5C8 2.5 6 4 6 6s2 3.5 2 3.5M1.5 3.5C1.5 3.5 3.5 5 6 5s4.5-1.5 4.5-1.5M1.5 8.5C1.5 8.5 3.5 7 6 7s4.5 1.5 4.5 1.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
     href: 'https://www.instagram.com/don.lanfranco/',
     label: 'Instagram',
     icon: (
