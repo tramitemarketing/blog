@@ -1,3 +1,5 @@
+'use client'
+
 const socialLinks = [
   {
     href: 'https://www.diocesisbt.org/san-savino/',
