@@ -27,10 +27,14 @@ export async function generateMetadata(
     if (!article) return {}
     const url = `${SITE_URL}/articoli/${slug}/`
     const description = stripHtml(article.excerpt)
+    const ogImage = article.coverImageUrl
+      ? [{ url: article.coverImageUrl, width: 1200, height: 630, alt: article.title }]
+      : [{ url: `${SITE_URL}/og-default.png`, width: 1200, height: 630, alt: 'IMMAGINARE' }]
     return {
       title: `${article.title} · IMMAGINARE`,
       description,
       alternates: { canonical: url },
+      authors: [{ name: 'Il sacerdote', url: `${SITE_URL}/biografia/` }],
       openGraph: {
         title: article.title,
         description,
@@ -40,13 +44,13 @@ export async function generateMetadata(
         modifiedTime: article.updatedAt.toISOString(),
         locale: 'it_IT',
         siteName: 'IMMAGINARE',
-        ...(article.coverImageUrl && { images: [{ url: article.coverImageUrl }] }),
+        images: ogImage,
       },
       twitter: {
         card: 'summary_large_image',
         title: article.title,
         description,
-        ...(article.coverImageUrl && { images: [article.coverImageUrl] }),
+        images: article.coverImageUrl ? [article.coverImageUrl] : [`${SITE_URL}/og-default.png`],
       },
     }
   } catch {
@@ -63,29 +67,71 @@ export default async function ArticolePage(
     article = await getArticleBySlug(slug)
   } catch {}
 
+  const AUTHOR_ID = `${SITE_URL}/biografia/#autore`
+
   const schema = article
     ? {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
+        '@id': `${SITE_URL}/articoli/${slug}/#articolo`,
         headline: article.title,
+        name: article.title,
         description: stripHtml(article.excerpt),
+        articleBody: stripHtml(article.content).slice(0, 500),
+        wordCount: article.wordCount,
+        inLanguage: 'it-IT',
         datePublished: article.publishedAt.toISOString(),
         dateModified: article.updatedAt.toISOString(),
         url: `${SITE_URL}/articoli/${slug}/`,
-        mainEntityOfPage: `${SITE_URL}/articoli/${slug}/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/articoli/${slug}/`,
+        },
         author: {
           '@type': 'Person',
+          '@id': AUTHOR_ID,
           name: 'Il sacerdote',
           url: `${SITE_URL}/biografia/`,
         },
         publisher: {
-          '@type': 'Organization',
+          '@type': 'Person',
+          '@id': AUTHOR_ID,
+          name: 'Il sacerdote',
+          url: `${SITE_URL}/biografia/`,
+        },
+        isPartOf: {
+          '@type': 'Blog',
+          '@id': `${SITE_URL}/#blog`,
           name: 'IMMAGINARE',
           url: SITE_URL,
         },
-        ...(article.coverImageUrl && { image: article.coverImageUrl }),
+        image: article.coverImageUrl
+          ? {
+              '@type': 'ImageObject',
+              url: article.coverImageUrl,
+              width: 1200,
+              height: 630,
+            }
+          : {
+              '@type': 'ImageObject',
+              url: `${SITE_URL}/og-default.png`,
+              width: 1200,
+              height: 630,
+            },
       }
     : null
+
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Articoli', item: `${SITE_URL}/articoli/` },
+      ...(article
+        ? [{ '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_URL}/articoli/${slug}/` }]
+        : []),
+    ],
+  }
 
   return (
     <>
@@ -95,7 +141,11 @@ export default async function ArticolePage(
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       )}
-      <ArticolePageClient />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <ArticolePageClient initialArticle={article} />
     </>
   )
 }

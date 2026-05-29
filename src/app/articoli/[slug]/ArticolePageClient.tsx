@@ -10,18 +10,24 @@ import type { Article } from '@/types'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import MobileArticleHeader from '@/components/articoli/MobileArticleHeader'
 
-export default function ArticolePage() {
+interface ArticolePageClientProps {
+  initialArticle: Article | null
+}
+
+export default function ArticolePage({ initialArticle }: ArticolePageClientProps) {
   const params = useParams<{ slug: string }>()
-  const [article, setArticle] = useState<Article | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [article, setArticle] = useState<Article | null>(initialArticle)
+  const [loading, setLoading] = useState(initialArticle === null)
   const isMobile = useIsMobile()
 
   useEffect(() => {
+    // Only fetch client-side when no server-side data (fallback shell)
+    if (initialArticle !== null) return
     if (!params.slug) return
     getArticleBySlug(params.slug)
       .then(setArticle)
       .finally(() => setLoading(false))
-  }, [params.slug])
+  }, [params.slug, initialArticle])
 
   if (loading) {
     return (
@@ -77,6 +83,9 @@ export default function ArticolePage() {
         <img
           src={article.coverImageUrl}
           alt={article.title}
+          width={1200}
+          height={630}
+          loading="lazy"
           className="w-full aspect-video object-cover mb-12"
         />
       )}
