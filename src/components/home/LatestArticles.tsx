@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getReadingTime } from '@/lib/utils'
+import { getReadingTime, stripHtml } from '@/lib/utils'
 import type { Article } from '@/types'
 
 interface LatestArticlesProps {
@@ -231,21 +231,25 @@ function FeaturedCard({ article }: { article: Article }) {
           {article.title}
         </h2>
 
-        {article.excerpt && (
-          <p
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontStyle: 'italic',
-              fontWeight: 300,
-              fontSize: 19,
-              lineHeight: 1.5,
-              color: 'rgba(255,255,255,.75)',
-              marginTop: 14,
-            }}
-          >
-            {article.excerpt}
-          </p>
-        )}
+        {article.excerpt && (() => {
+          const clean = stripHtml(article.excerpt)
+          const text = clean.length > 160 ? clean.slice(0, 160).trimEnd() + '…' : clean + '…'
+          return (
+            <p
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontStyle: 'italic',
+                fontWeight: 300,
+                fontSize: 19,
+                lineHeight: 1.5,
+                color: 'rgba(255,255,255,.75)',
+                marginTop: 14,
+              }}
+            >
+              {text}
+            </p>
+          )
+        })()}
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24 }}>
@@ -350,20 +354,24 @@ function SmallCard({ article, index, isSecondRow }: { article: Article; index: n
           {article.title}
         </h3>
 
-        {article.excerpt && (
-          <p
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontStyle: 'italic',
-              fontWeight: 300,
-              fontSize: 16,
-              lineHeight: 1.5,
-              color: 'rgba(17,41,107,.65)',
-            }}
-          >
-            {article.excerpt}
-          </p>
-        )}
+        {article.excerpt && (() => {
+          const clean = stripHtml(article.excerpt)
+          const text = clean.length > 120 ? clean.slice(0, 120).trimEnd() + '…' : clean + '…'
+          return (
+            <p
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontStyle: 'italic',
+                fontWeight: 300,
+                fontSize: 16,
+                lineHeight: 1.5,
+                color: 'rgba(17,41,107,.65)',
+              }}
+            >
+              {text}
+            </p>
+          )
+        })()}
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 24 }}>
