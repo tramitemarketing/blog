@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getPublishedArticles, getArticleBySlug } from '@/lib/firestore'
+import { stripHtml } from '@/lib/utils'
 import ArticolePageClient from './ArticolePageClient'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://immaginare.org'
@@ -25,13 +26,14 @@ export async function generateMetadata(
     const article = await getArticleBySlug(slug)
     if (!article) return {}
     const url = `${SITE_URL}/articoli/${slug}/`
+    const description = stripHtml(article.excerpt)
     return {
       title: `${article.title} · IMMAGINARE`,
-      description: article.excerpt,
+      description,
       alternates: { canonical: url },
       openGraph: {
         title: article.title,
-        description: article.excerpt,
+        description,
         type: 'article',
         url,
         publishedTime: article.publishedAt.toISOString(),
@@ -43,7 +45,7 @@ export async function generateMetadata(
       twitter: {
         card: 'summary_large_image',
         title: article.title,
-        description: article.excerpt,
+        description,
         ...(article.coverImageUrl && { images: [article.coverImageUrl] }),
       },
     }
@@ -66,7 +68,7 @@ export default async function ArticolePage(
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: article.title,
-        description: article.excerpt,
+        description: stripHtml(article.excerpt),
         datePublished: article.publishedAt.toISOString(),
         dateModified: article.updatedAt.toISOString(),
         url: `${SITE_URL}/articoli/${slug}/`,
