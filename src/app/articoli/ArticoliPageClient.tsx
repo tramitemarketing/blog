@@ -1,20 +1,16 @@
 'use client'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import ArticleCard from '@/components/articoli/ArticleCard'
 import SearchBar from '@/components/articoli/SearchBar'
-import { getPublishedArticles } from '@/lib/firestore'
 import type { Article } from '@/types'
 
-export default function ArticoliPageClient() {
-  const [articles, setArticles] = useState<Article[]>([])
-  const [query, setQuery] = useState('')
-  const [loading, setLoading] = useState(true)
+interface ArticoliPageClientProps {
+  initialArticles: Article[]
+}
 
-  useEffect(() => {
-    getPublishedArticles()
-      .then(setArticles)
-      .finally(() => setLoading(false))
-  }, [])
+export default function ArticoliPageClient({ initialArticles }: ArticoliPageClientProps) {
+  const [articles] = useState<Article[]>(initialArticles)
+  const [query, setQuery] = useState('')
 
   const filtered = useMemo(() => {
     if (!query.trim()) return articles
@@ -82,9 +78,7 @@ export default function ArticoliPageClient() {
       }}>
         <SearchBar value={query} onChange={setQuery} />
 
-        {loading ? (
-          <ArticlesSkeleton />
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <p style={{
             fontFamily: 'var(--font-display)',
             fontStyle: 'italic',
@@ -102,25 +96,5 @@ export default function ArticoliPageClient() {
         )}
       </div>
     </>
-  )
-}
-
-function ArticlesSkeleton() {
-  return (
-    <div>
-      {[0, 1, 2].map(i => (
-        <div key={i} style={{
-          display: 'grid', gridTemplateColumns: '4rem 1fr', gap: 24,
-          padding: '36px 0', borderBottom: '1px solid rgba(17,41,107,.1)',
-        }}>
-          <div style={{ height: 40, width: 48, borderRadius: 4, background: 'rgba(17,41,107,.08)' }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ height: 8, width: 120, borderRadius: 4, background: 'rgba(17,41,107,.08)' }} />
-            <div style={{ height: 20, width: '70%', borderRadius: 4, background: 'rgba(17,41,107,.1)' }} />
-            <div style={{ height: 14, borderRadius: 4, background: 'rgba(17,41,107,.06)' }} />
-          </div>
-        </div>
-      ))}
-    </div>
   )
 }
