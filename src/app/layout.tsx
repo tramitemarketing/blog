@@ -33,22 +33,17 @@ export const metadata: Metadata = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': `${SITE_URL}/#website`,
-  url: SITE_URL,
   name: 'IMMAGINARE',
-  description: 'Riflessioni filosofiche, teologiche ed esistenziali di un sacerdote cattolico',
-  inLanguage: 'it-IT',
+  url: SITE_URL,
   publisher: {
     '@type': 'Person',
-    '@id': `${SITE_URL}/biografia/#autore`,
-    name: 'Il sacerdote',
-    url: `${SITE_URL}/biografia/`,
+    '@id': `${SITE_URL}/biografia/`,
   },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/articoli?q={search_term_string}`,
+      urlTemplate: `${SITE_URL}/articoli/?q={search_term_string}`,
     },
     'query-input': 'required name=search_term_string',
   },

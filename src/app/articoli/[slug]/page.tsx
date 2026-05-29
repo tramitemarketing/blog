@@ -67,8 +67,6 @@ export default async function ArticolePage(
     article = await getArticleBySlug(slug)
   } catch {}
 
-  const AUTHOR_ID = `${SITE_URL}/biografia/#autore`
-
   const schema = article
     ? {
         '@context': 'https://schema.org',
@@ -89,15 +87,18 @@ export default async function ArticolePage(
         },
         author: {
           '@type': 'Person',
-          '@id': AUTHOR_ID,
-          name: 'Il sacerdote',
-          url: `${SITE_URL}/biografia/`,
+          '@id': `${SITE_URL}/biografia/`,
         },
         publisher: {
-          '@type': 'Person',
-          '@id': AUTHOR_ID,
-          name: 'Il sacerdote',
-          url: `${SITE_URL}/biografia/`,
+          '@type': 'Organization',
+          name: 'IMMAGINARE',
+          url: SITE_URL,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_URL}/og-default.png`,
+            width: 1200,
+            height: 630,
+          },
         },
         isPartOf: {
           '@type': 'Blog',

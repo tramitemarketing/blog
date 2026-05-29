@@ -21,25 +21,15 @@ export const metadata: Metadata = {
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': `${SITE_URL}/biografia/#autore`,
-  name: 'Il sacerdote',
-  description: 'Sacerdote cattolico dal 1988, parroco e insegnante di religione al Liceo Rosetti. Autore di riflessioni filosofiche, teologiche ed esistenziali.',
+  '@id': `${SITE_URL}/biografia/`,
+  name: 'Lanfranco Iachetti',
+  jobTitle: 'Sacerdote, insegnante di religione',
+  knowsAbout: ['Teologia', 'Filosofia', 'Spiritualità cristiana', 'Etica', 'Riflessione esistenziale'],
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Diocesi di San Benedetto del Tronto – Ripatransone – Montalto',
+  },
   url: `${SITE_URL}/biografia/`,
-  jobTitle: 'Sacerdote e insegnante di religione',
-  knowsAbout: [
-    'Teologia cattolica',
-    'Filosofia esistenziale',
-    'Spiritualità cristiana',
-    'Liturgia cattolica',
-    'Etica religiosa',
-  ],
-  worksFor: [
-    {
-      '@type': 'EducationalOrganization',
-      name: 'Liceo Rosetti',
-    },
-  ],
-  publishingPrinciples: `${SITE_URL}/biografia/`,
 }
 
 export default async function BiografiaPage() {
