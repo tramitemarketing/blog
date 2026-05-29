@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: article.updatedAt,
     changeFrequency: 'monthly',
     priority: 0.8,
+    images: article.coverImageUrl ? [article.coverImageUrl] : undefined,
   }))
 
   return [
