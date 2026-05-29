@@ -88,6 +88,8 @@ export default async function ArticolePage(
         author: {
           '@type': 'Person',
           '@id': `${SITE_URL}/biografia/`,
+          name: 'Lanfranco Iachetti',
+          url: `${SITE_URL}/biografia/`,
         },
         publisher: {
           '@type': 'Organization',
