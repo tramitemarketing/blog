@@ -1,17 +1,12 @@
 'use client'
-import { useState, useEffect } from 'react'
-import { getBiografia } from '@/lib/firestore'
 import type { Biografia } from '@/types'
 
-export default function BiografiaPageClient() {
-  const [bio, setBio] = useState<Biografia | null>(null)
-  const [loading, setLoading] = useState(true)
+interface BiografiaPageClientProps {
+  initialBio: Biografia | null
+}
 
-  useEffect(() => {
-    getBiografia()
-      .then(setBio)
-      .finally(() => setLoading(false))
-  }, [])
+export default function BiografiaPageClient({ initialBio }: BiografiaPageClientProps) {
+  const bio = initialBio
 
   return (
     <>
@@ -73,9 +68,7 @@ export default function BiografiaPageClient() {
         margin: '0 auto',
         padding: 'clamp(48px, 7vw, 80px) clamp(22px, 5vw, 56px)',
       }}>
-        {loading ? (
-          <BioSkeleton />
-        ) : bio?.content ? (
+        {bio?.content ? (
           <div
             className="article-body"
             style={{
@@ -89,6 +82,19 @@ export default function BiografiaPageClient() {
         ) : (
           <PlaceholderBio />
         )}
+
+        {/* Firma autore — non editabile tramite admin */}
+        <p style={{
+          fontFamily: 'var(--font-sans)',
+          fontSize: 11,
+          letterSpacing: 4,
+          textTransform: 'uppercase',
+          fontWeight: 700,
+          color: 'rgba(17,41,107,.35)',
+          marginTop: 48,
+        }}>
+          Lanfranco Iachetti
+        </p>
       </div>
     </>
   )
@@ -134,21 +140,6 @@ function PlaceholderBio() {
       }}>
         [Placeholder — da completare tramite il pannello admin]
       </p>
-    </div>
-  )
-}
-
-function BioSkeleton() {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {[100, 85, 92, 78, 88, 60].map((w, i) => (
-        <div key={i} style={{
-          height: i === 0 ? 24 : 18,
-          width: `${w}%`,
-          borderRadius: 4,
-          background: 'rgba(17,41,107,.07)',
-        }} />
-      ))}
     </div>
   )
 }
