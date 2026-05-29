@@ -72,7 +72,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
           </div>
 
           {/* Display tipografico */}
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 500, lineHeight: .86, letterSpacing: '-.04em' }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 500, lineHeight: .86, letterSpacing: '-.04em', margin: 0 }}>
             <span className="hero-l1 hero-anim-l1" style={{ display: 'block', color: '#ffdb57', fontWeight: 600 }}>
               Immaginare
             </span>
@@ -101,7 +101,7 @@ export default function HeroSection({ citazione }: HeroSectionProps) {
             >
               PERCORSO
             </span>
-          </div>
+          </h1>
 
           {/* Sottotitolo */}
           <p
