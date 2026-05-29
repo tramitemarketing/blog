@@ -1,4 +1,4 @@
-import { getReadingTime } from '@/lib/utils'
+import { getReadingTime, stripHtml } from '@/lib/utils'
 import type { Article } from '@/types'
 
 interface ArticleCardProps {
@@ -75,18 +75,22 @@ export default function ArticleCard({ article, index }: ArticleCardProps) {
         </h2>
 
         {/* Excerpt */}
-        {article.excerpt && (
-          <p style={{
-            fontFamily: 'var(--font-display)',
-            fontStyle: 'italic',
-            fontWeight: 300,
-            fontSize: 17,
-            lineHeight: 1.5,
-            color: 'rgba(17,41,107,.6)',
-          }}>
-            {article.excerpt}
-          </p>
-        )}
+        {article.excerpt && (() => {
+          const clean = stripHtml(article.excerpt)
+          const text = clean.length > 160 ? clean.slice(0, 160).trimEnd() + '…' : clean + '…'
+          return (
+            <p style={{
+              fontFamily: 'var(--font-display)',
+              fontStyle: 'italic',
+              fontWeight: 300,
+              fontSize: 17,
+              lineHeight: 1.5,
+              color: 'rgba(17,41,107,.6)',
+            }}>
+              {text}
+            </p>
+          )
+        })()}
 
         {/* Link */}
         <a

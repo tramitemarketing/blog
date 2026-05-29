@@ -1,6 +1,6 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-import { getReadingTime } from '@/lib/utils'
+import { getReadingTime, stripHtml } from '@/lib/utils'
 import type { Article } from '@/types'
 
 interface ArticleCarouselProps {
@@ -158,9 +158,8 @@ export default function ArticleCarousel({ articles, loading }: ArticleCarouselPr
 function CarouselCard({ article, index }: { article: Article; index: number }) {
   const readingTime = getReadingTime(article.wordCount)
   const isFeatured = index === 0
-  const excerpt = article.excerpt
-    ? article.excerpt.slice(0, 100) + (article.excerpt.length > 100 ? '…' : '')
-    : ''
+  const clean = article.excerpt ? stripHtml(article.excerpt) : ''
+  const excerpt = clean ? clean.slice(0, 100) + '…' : ''
 
   return (
     <div className="hover-card" style={{
