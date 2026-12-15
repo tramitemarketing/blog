@@ -1,8 +1,6 @@
 'use client'
 import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import Link from '@tiptap/extension-link'
-import Image from '@tiptap/extension-image'
+import { editorExtensions, BUTTON_CLASS } from './tiptapExtensions'
 
 interface TiptapEditorProps {
   content: string
@@ -12,11 +10,7 @@ interface TiptapEditorProps {
 export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [
-      StarterKit,
-      Link.configure({ openOnClick: false }),
-      Image,
-    ],
+    extensions: editorExtensions,
     content,
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
     editorProps: {
@@ -45,6 +39,18 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
     }
   }
 
+  function toggleButton() {
+    if (e.isActive('link')) {
+      const isButton = e.getAttributes('link').class === BUTTON_CLASS
+      e.chain().focus().extendMarkRange('link').updateAttributes('link', { class: isButton ? null : BUTTON_CLASS }).run()
+      return
+    }
+    const url = prompt('URL del link:')
+    if (url) {
+      e.chain().focus().setLink({ href: url, class: BUTTON_CLASS } as { href: string }).run()
+    }
+  }
+
   function insertImage() {
     const url = prompt('URL immagine (ImgBB / Cloudinary):')
     if (url) e.chain().focus().setImage({ src: url }).run()
@@ -64,6 +70,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
         <button type="button" onClick={toggleH2} className={`${btnBase} ${editor.isActive('heading', { level: 2 }) ? btnActive : btnInactive}`}>H2</button>
         <button type="button" onClick={toggleH3} className={`${btnBase} ${editor.isActive('heading', { level: 3 }) ? btnActive : btnInactive}`}>H3</button>
         <button type="button" onClick={setLink} className={`${btnBase} ${editor.isActive('link') ? btnActive : btnInactive}`}>Link</button>
+        <button type="button" onClick={toggleButton} className={`${btnBase} ${editor.isActive('link', { class: BUTTON_CLASS }) ? btnActive : btnInactive}`}>Bottone</button>
         <button type="button" onClick={insertImage} className={`${btnBase} ${btnInactive}`}>Img</button>
       </div>
 

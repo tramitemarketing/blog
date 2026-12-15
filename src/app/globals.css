@@ -99,6 +99,61 @@ body {
   margin: 1.5rem 0;
 }
 
+/* ─── Bottone (link con classe "bottone"): articoli ed editor admin ─── */
+.article-body a.bottone,
+.ProseMirror a.bottone {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background: #11296b;
+  color: #ffdb57;
+  font-family: 'Inter', system-ui, Arial, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.article-body a.bottone:hover,
+.ProseMirror a.bottone:hover {
+  opacity: 1;
+  background: #ffcb05;
+  color: #11296b;
+}
+
+.article-body a.bottone:active,
+.ProseMirror a.bottone:active {
+  transform: scale(0.97);
+}
+
+.article-body a.bottone:focus-visible,
+.ProseMirror a.bottone:focus-visible {
+  outline: 3px solid #ffcb05;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .article-body a.bottone,
+  .ProseMirror a.bottone {
+    display: block;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-body a.bottone,
+  .ProseMirror a.bottone { transition: none; }
+}
+
 /* ─── Entrance animations ─── */
 @keyframes soglia-enter {
   from { opacity: 0; filter: blur(10px); transform: translateY(8px); }
@@ -364,4 +419,10 @@ html, body {
     padding: 24px 22px;
     text-align: center;
   }
+}
+
+/* Paragrafo che contiene solo un bottone: centrato (lo style inline viene perso dall'editor) */
+.article-body p:has(> a.bottone:only-child),
+.ProseMirror p:has(> a.bottone:only-child) {
+  text-align: center;
 }
