@@ -99,22 +99,23 @@ body {
   margin: 1.5rem 0;
 }
 
-/* ─── Bottone (link con classe "bottone"): articoli ed editor admin ─── */
+/* ─── Bottone (link con classe "bottone"): articoli ed editor admin.
+   Nero semplice, uguale a quello dell'articolo sul sito del Liceo Rosetti (scelta del 15/12) ─── */
 .article-body a.bottone,
 .ProseMirror a.bottone {
   display: inline-block;
   box-sizing: border-box;
   min-height: 44px;
-  padding: 0.75rem 1.75rem;
+  padding: 0.8125rem 2rem;
   border-radius: 999px;
-  background: #11296b;
-  color: #ffdb57;
+  background: #1d1a16;
+  color: #f4efe6;
   font-family: 'Inter', system-ui, Arial, sans-serif;
-  font-size: 0.8125rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
@@ -125,8 +126,8 @@ body {
 .article-body a.bottone:hover,
 .ProseMirror a.bottone:hover {
   opacity: 1;
-  background: #ffcb05;
-  color: #11296b;
+  background: #3a342c;
+  color: #f4efe6;
 }
 
 .article-body a.bottone:active,
@@ -136,7 +137,7 @@ body {
 
 .article-body a.bottone:focus-visible,
 .ProseMirror a.bottone:focus-visible {
-  outline: 3px solid #ffcb05;
+  outline: 3px solid #1d1a16;
   outline-offset: 3px;
 }
 
